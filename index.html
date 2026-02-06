@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #ffe6e6;
+        overflow: hidden;
+        margin: 0;
+        position: relative;
+    }
+
+    #envelope {
+        width: 250px;
+        cursor: pointer;
+        transition: transform 0.3s;
+        position: relative;
+        z-index: 2;
+    }
+
+    #envelope:hover {
+        transform: scale(1.05);
+    }
+
+    #clickText {
+        position: absolute;
+        top: 70%;
+        font-size: 18px;
+        color: #ff4d6d;
+        font-weight: bold;
+        animation: pulse 1.5s infinite;
+        text-align: center;
+        width: 100%;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+
+    #note {
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff0f5;
+        padding: 20px;
+        border: 2px solid #ff4d6d;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        z-index: 3;
+        max-width: 90%;
+    }
+
+    #note button {
+        margin: 10px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #ccc;
+        color: #333;
+        position: relative;
+    }
+
+    #finalMessage {
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 28px;
+        color: #ff1a75;
+        text-align: center;
+        z-index: 4;
+        max-width: 90%;
+    }
+
+    .heart {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background-color: #ff4d6d;
+        transform: rotate(-45deg);
+        animation: floatUp 2s linear forwards;
+    }
+
+    .heart:before,
+    .heart:after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background-color: #ff4d6d;
+        border-radius: 50%;
+    }
+
+    .heart:before { top: -15px; left: 0; }
+    .heart:after { left: 15px; top: 0; }
+
+    @keyframes floatUp {
+        0% {transform: translate(0,0) rotate(-45deg); opacity: 1;}
+        100% {transform: translate(calc(var(--x) * 1px), -500px) rotate(-45deg); opacity: 0;}
+    }
+
+    /* Envelope open animation */
+    .open {
+        animation: openEnvelope 0.6s forwards;
+    }
+
+    @keyframes openEnvelope {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1) rotateX(20deg); }
+        100% { transform: scale(1) rotateX(0deg); }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 500px) {
+        #envelope { width: 180px; }
+        #clickText { font-size: 16px; top: 75%; }
+        #finalMessage { font-size: 22px; }
+    }
+</style>
+</head>
+<body>
+
+<img id="envelope" src="23548fe2-b17f-4359-8e74-fc13b3ca5442.png" alt="Valentine Envelope">
+<div id="clickText">Click to open the envelope 💌</div>
+
+<div id="note">
+    <p>So… can I officially call you my Valentine?</p>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<div id="finalMessage">You won my heart cutu putu ❤️</div>
+
+<script>
+const envelope = document.getElementById('envelope');
+const note = document.getElementById('note');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const finalMessage = document.getElementById('finalMessage');
+const clickText = document.getElementById('clickText');
+
+// Click envelope to open note
+envelope.addEventListener('click', () => {
+    envelope.classList.add('open');
+    setTimeout(() => {
+        envelope.style.display = 'none';
+        note.style.display = 'block';
+        clickText.style.display = 'none';
+    }, 600);
+});
+
+// Make "No" impossible to click
+noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * 200 - 100; // random x shift
+    const y = Math.random() * 200 - 100; // random y shift
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Yes button triggers hearts and final message
+yesBtn.addEventListener('click', () => {
+    note.style.display = 'none';
+    finalMessage.style.display = 'block';
+
+    for(let i=0; i<50; i++){
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.setProperty('--x', (Math.random()*400-200));
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 2000);
+    }
+});
+</script>
+
+</body>
+</html>
